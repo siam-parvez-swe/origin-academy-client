@@ -14,7 +14,7 @@ export function Nav() {
           <Link href="/#teachers">Teachers</Link>
           {!isPending && !user && <Link className="btn small" href="/login">Log in</Link>}
           {user && <Link href={user.role === "ADMIN" ? "/admin" : "/dashboard"}>{user.role === "ADMIN" ? "Admin" : "My courses"}</Link>}
-          {user && <button className="btn small" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}>Log out</button>}
+          {user && <button className="btn small logout" onClick={async () => { await authClient.signOut(); window.location.assign("/"); }}>Log out</button>}
         </nav>
       </div>
     </header>

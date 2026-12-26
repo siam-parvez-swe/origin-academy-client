@@ -39,8 +39,8 @@ export default function Admin() {
       ))}
       <h2>Latest students</h2>
       <div className="scroll"><table>
-        <thead><tr><th>Name</th><th>Email</th><th>ID</th><th>Dept</th><th>Batch</th></tr></thead>
-        <tbody>{data.students.map((s) => <tr key={s.email}><td>{s.name}</td><td>{s.email}</td><td>{s.studentId}</td><td>{s.department}</td><td>{s.batch}</td></tr>)}</tbody>
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>ID</th><th>Dept</th><th>Batch</th></tr></thead>
+        <tbody>{data.students.map((s) => <tr key={s.email}><td>{s.name}</td><td>{s.email}</td><td>{s.phone}</td><td>{s.studentId}</td><td>{s.department}</td><td>{s.batch}</td></tr>)}</tbody>
       </table></div>
     </section>
   );
