@@ -47,7 +47,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <p> Founded by MD Siam Parvez and KM Adnan Samin.</p>
             <br />
             <p>
-              Powered by <strong>Origin Software Limited</strong>
+              Powered by{" "}
+              <a
+                href="https://origin-softwares.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <strong>Origin Software</strong>
+              </a>
             </p>
           </div>
         </footer>

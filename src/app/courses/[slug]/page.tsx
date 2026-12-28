@@ -19,7 +19,9 @@ export default function CoursePage() {
       {c.lessons?.map((l) => (
         <details key={l.id}>
           <summary>{l.title}</summary>
-          <iframe src={`https://drive.google.com/file/d/${l.fileId}/preview`} title={l.title} allowFullScreen loading="lazy" />
+          {l.description && <p>{l.description}</p>}
+          {l.fileId && <iframe src={`https://drive.google.com/file/d/${l.fileId}/preview`} title={l.title} allowFullScreen loading="lazy" />}
+          {l.pdfId && <a className="pdf" href={`https://drive.google.com/file/d/${l.pdfId}/view`} target="_blank" rel="noopener noreferrer">Open PDF notes</a>}
         </details>
       ))}
     </section>

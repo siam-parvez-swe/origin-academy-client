@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useState } from "react";
 import { CourseCards } from "@/components/CourseCards";
 import { Reveal } from "@/components/Reveal";
 import { Course, useApi } from "@/lib/api";
@@ -13,6 +14,8 @@ const people = [["MD Siam Parvez", "siam", "C Programming"], ["KM Adnan Samin", 
 
 export default function Home() {
   const { data, error } = useApi<Course[]>("/courses");
+  const [query, setQuery] = useState("");
+  const found = data?.filter((c) => `${c.title} ${c.teacher}`.toLowerCase().includes(query.trim().toLowerCase()));
   return (
     <>
       <section className="hero">
@@ -24,7 +27,11 @@ export default function Home() {
         </div>
         <svg viewBox="0 0 400 200" aria-hidden><path d="M0 200 120 70l60 65L270 20l130 180" /></svg>
       </section>
-      <section id="courses" className="wrap"><h2>Courses</h2>{error ? <p role="alert">{error}</p> : data ? <CourseCards list={data} /> : <p>Loading courses…</p>}</section>
+      <section id="courses" className="wrap"><h2>Courses</h2>
+        <input className="search" type="search" aria-label="Search courses" placeholder="Search by course or teacher" value={query} onChange={(e) => setQuery(e.target.value)} />
+        {error ? <p role="alert">{error}</p> : found ? <CourseCards list={found} /> : <p>Loading courses…</p>}
+        {found?.length === 0 && <p>No course found.</p>}
+      </section>
       <section id="about" className="band" lang="bn">
         <Reveal className="wrap">
           <h2>কেন আমরা Origin Academy বানালাম</h2>

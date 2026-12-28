@@ -4,7 +4,7 @@ import { createAuthClient } from "better-auth/react";
 
 export const authClient = createAuthClient();
 export type User = { name: string; role?: string; studentId?: string; department?: string; batch?: string };
-export type Course = { slug: string; title: string; teacher: string; about: string; price: number; enrolled?: boolean; lessons?: { id: string; title: string; fileId: string }[] };
+export type Course = { slug: string; title: string; teacher: string; about: string; price: number; enrolled?: boolean; lessons?: { id: string; title: string; fileId: string; pdfId?: string; description?: string }[] };
 
 export function useUser() {
   const { data, isPending } = authClient.useSession();
